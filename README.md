@@ -132,23 +132,24 @@ chat_id       = 'SEU_CHAT_ID'      # Seu ID obtido via @userinfobot
 6. Clique em **Arquivo → Salvar como...**, selecione **Dispositivo MicroPython** e salve com o nome `main.py`
 7. O NodeMCU executará o código automaticamente a cada reinicialização
 
-### Opção B — ampy (linha de comando)
+### Opção B — mpremote (linha de comando)
 
-1. Instale o ampy:
+1. Instale o mpremote:
    ```bash
-   pip install adafruit-ampy
+   pip install mpremote
    ```
-2. Envie o arquivo para o NodeMCU (substitua `COM3` pela porta correta):
+2. Envie os arquivos para o NodeMCU (substitua `COM3` pela porta correta):
    ```bash
-   ampy --port COM3 put codigo.py main.py
+   mpremote connect COM3 cp config.py :
+   mpremote connect COM3 cp codigo.py :main.py
    ```
 3. Reinicie o NodeMCU
 
-> **Dica:** no Linux/macOS a porta costuma ser `/dev/ttyUSB0` ou `/dev/tty.usbserial-*`.
+> **Dica:** no Linux/macOS a porta costuma ser `/dev/ttyUSB0` ou `/dev/tty.usbserial-*`. O `:` no destino indica a raiz do sistema de arquivos do dispositivo.
 
 ## Verificação
 
-1. Abra o monitor serial no Thonny (ou via `ampy --port COM3 run codigo.py`) e observe os logs de conexão Wi-Fi e leituras do sensor
+1. Abra o monitor serial no Thonny (ou via `mpremote connect COM3`), aperte o botão RST e observe os logs de conexão Wi-Fi e leituras do sensor
 2. Simule o acionamento do sensor manualmente (conecte e desconecte o pino D5 ao GND) e verifique:
    - O LED onboard acende/apaga conforme o estado
    - A mensagem chega no Telegram apenas na mudança de estado
